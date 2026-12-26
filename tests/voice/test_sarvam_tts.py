@@ -23,7 +23,7 @@ async def test_synthesize_decodes_audio_and_passes_voice() -> None:
     assert call["text"] == "Hello everyone."
     assert call["speaker"] == "simran_en_customer"
     assert call["model"] == "bulbul:v4-flash"
-    assert call["target_language_code"] == "en-IN"
+    assert call["language_code"] == "en-IN"
 
 
 async def test_blank_text_is_rejected_without_calling_api() -> None:

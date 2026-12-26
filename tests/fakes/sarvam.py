@@ -1,11 +1,27 @@
-"""Fake Sarvam SDK clients for tests. No network, no API key."""
+"""Fake Sarvam SDK clients for tests. No network, no API key.
+
+Each fake checks its call against the real SDK method's signature, so a wrong
+argument name fails in tests instead of against the live API.
+"""
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator, Iterable
+import inspect
+from collections.abc import AsyncIterator, Callable, Iterable
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
 from typing import Any
+
+from sarvamai.chat.client import AsyncChatClient
+from sarvamai.speech_to_text_realtime_streaming.client import (
+    AsyncSpeechToTextRealtimeStreamingClient,
+)
+from sarvamai.text_to_speech.client import AsyncTextToSpeechClient
+
+
+def check_signature(real_method: Callable[..., Any], kwargs: dict[str, Any]) -> None:
+    """Raise TypeError if kwargs don't fit the real SDK method's signature."""
+    inspect.signature(real_method).bind(None, **kwargs)
 
 
 def chat_response(content: str | None) -> SimpleNamespace:
@@ -26,6 +42,7 @@ class FakeChat:
         self.calls: list[dict[str, Any]] = []
 
     async def completions(self, **kwargs: Any) -> Any:
+        check_signature(AsyncChatClient.completions, kwargs)
         self.calls.append(kwargs)
         if self.error:
             raise self.error
@@ -66,6 +83,7 @@ class FakeSttStreaming:
 
     @asynccontextmanager
     async def connect(self, **kwargs: Any) -> AsyncIterator[FakeSttSocket]:
+        check_signature(AsyncSpeechToTextRealtimeStreamingClient.connect, kwargs)
         self.connect_kwargs = kwargs
         if self.error:
             raise self.error
@@ -80,6 +98,7 @@ class FakeTts:
         self.calls: list[dict[str, Any]] = []
 
     async def convert(self, **kwargs: Any) -> SimpleNamespace:
+        check_signature(AsyncTextToSpeechClient.convert, kwargs)
         self.calls.append(kwargs)
         if self.error:
             raise self.error

@@ -1,0 +1,11 @@
+# bulbul:v4-flash voices (English). Names are shown in the UI and used in prompts.
+moderator:
+  voice: kalpit_en_edtech
+  name: Moderator
+agents:
+  - {voice: dev_en_conversational, name: Dev}
+  - {voice: amelia_en_conversational, name: Amelia}
+  - {voice: deven_en_conversation, name: Deven}
+  - {voice: roopa_en_conversational, name: Roopa}
+  - {voice: ojas_en_social, name: Ojas}
+  - {voice: simran_en_conversation, name: Simran}

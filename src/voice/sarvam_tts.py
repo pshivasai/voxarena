@@ -29,7 +29,7 @@ class SarvamTTS:
         try:
             response = await self._tts.convert(
                 text=text,
-                target_language_code=s.language_code,
+                language_code=s.language_code,
                 speaker=voice,
                 model=s.model,
                 speech_sample_rate=s.sample_rate,

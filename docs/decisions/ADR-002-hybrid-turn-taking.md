@@ -34,11 +34,17 @@ At every turn gap or phrase boundary, the controller picks the next speaker in
 milliseconds:
 
 ```
-score = w1*urge + w2*aggression + w3*time_since_last_spoke - w4*recent_floor_share
-        (+ human_priority_bonus in Diplomatic style)
+score = w1*urge + w2*aggression + w3*participation + w4*time_since_last_spoke
+        - w5*recent_floor_share
 ```
 
-The weights live in `config/styles.yaml`.
+`participation` is the preset's base participation plus the personality's shift, so
+passive agents score lower. The weights live in `config/data/styles.yaml`.
+
+Two hard rules sit on top of the score:
+
+- The last speaker never goes again while another agent is eligible.
+- In Diplomatic style, a human bid always wins (`human_always_wins`).
 
 ### 3. Speaking immediately
 

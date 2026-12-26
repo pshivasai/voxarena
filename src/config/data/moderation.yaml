@@ -1,0 +1,10 @@
+# When the moderator steps in. It stays quiet most of the time.
+min_gap_s: 30            # minimum time between interjections (open/close/time warning exempt)
+quiet_after_s: 45        # someone silent this long gets invited when the floor goes dead
+hog_share: 0.45          # floor share (within the style's floor window) that counts as hogging
+hog_min_speakers: 3      # only redirect when at least this many people are in the discussion
+hog_min_speaking_s: 20   # ...and the hog has spoken at least this long within the window
+invite_wait_s: 8         # how long agents hold back after the moderator invites the human
+wrap_up_warning_s: 60    # time left when the moderator asks for a summary
+closing_grace_s: 5       # at time-up, how long the human may finish before the close
+model: sarvam-105b-conversations

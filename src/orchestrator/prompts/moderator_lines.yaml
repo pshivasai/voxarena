@@ -1,0 +1,11 @@
+# Moderator lines. $user = human's name, $topic, $names = agent names, $target = who is invited.
+open: >-
+  Welcome everyone. Today's topic is: $topic. Joining us are $names.
+  $user, would you like to start us off?
+invite: $target, we haven't heard from you in a while. What's your take?
+redirect: Thanks for that. Let's hear another voice. $target, what do you think?
+time_warning: >-
+  We have about a minute left. $user, would you like to summarise the discussion
+  and the key points we've heard?
+close: That's time. Thank you all for a lively discussion.
+new_angle_fallback: Let's look at this from a different angle. Who is most affected by this, and how?

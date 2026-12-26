@@ -1,0 +1,16 @@
+# Discussion styles: traffic-controller weights and timing. Tune freely.
+diplomatic:
+  label: Diplomatic
+  weights:
+    urge: 1.0
+    aggression: 0.3
+    participation: 0.4
+    time_since_spoke: 0.5
+    floor_share: 0.8
+  floor_window_s: 90            # how far back "recent floor share" looks
+  min_urge_to_speak: 0.25       # below this an agent stays quiet
+  human_always_wins: true       # a human bid always gets the floor
+  silence_before_moderator_s: 6 # dead air before the moderator steps in
+  turn_gap_s: 0.4               # pause after a turn before an agent takes the floor
+  interrupt_min_speech_s: 0.6   # human speech shorter than this is a backchannel
+  interrupt_min_words: 2        # ...unless the partial transcript already has this many words

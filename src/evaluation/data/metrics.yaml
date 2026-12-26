@@ -1,0 +1,48 @@
+# Evaluation metrics (from the PRD). Descriptions go into the scorer prompt.
+user_metrics:
+  - key: clarity
+    label: Communication clarity
+    description: How clearly the user expresses ideas.
+  - key: relevance
+    label: Relevance
+    description: Whether contributions are relevant to the topic.
+  - key: reasoning
+    label: Logical reasoning
+    description: Quality of arguments, reasoning, and examples.
+  - key: leadership
+    label: Leadership
+    description: Ability to initiate discussion, guide it, and contribute constructively.
+  - key: listening
+    label: Listening skills
+    description: Ability to acknowledge and respond to other participants' arguments.
+  - key: participation
+    label: Participation
+    description: Frequency, consistency, and meaningfulness of contributions.
+  - key: confidence
+    label: Confidence
+    description: Speech delivery, hesitation, and fluency where measurable.
+
+agent_metrics:
+  - key: relevance
+    label: Relevance of arguments
+  - key: position_consistency
+    label: Consistency with assigned position
+  - key: personality_adherence
+    label: Adherence to personality settings
+  - key: reasoning
+    label: Quality of reasoning
+  - key: participation
+    label: Participation consistency
+  - key: responsiveness
+    label: Responsiveness to others
+
+# Counted as filler words in the user's speech (matched as whole words, case-insensitive).
+fillers: [um, umm, uh, uhh, erm, ah, hmm, you know, i mean, basically, actually, literally, kind of, sort of]
+
+# The report's AI evaluation: models tried in order until one gives a valid reply.
+# sarvam-105b-conversations with the JSON shape in the prompt was the only reliable option in
+# live tests: sarvam-105b's structured output came back empty or all zeros, and without a
+# schema its reasoning used the whole token budget.
+scoring:
+  attempts: [sarvam-105b-conversations, sarvam-105b-conversations, sarvam-105b-conversations]
+  max_tokens: 4096

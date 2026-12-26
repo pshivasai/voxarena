@@ -1,0 +1,52 @@
+# Topic categories (from the PRD) and curated fallback topics, used when the
+# generator fails. binary = argue for/against; open = open-ended discussion.
+categories:
+  - id: current_affairs
+    label: Current affairs
+    binary:
+      - India should adopt a four-day work week
+      - Exams should be replaced by continuous assessment
+    open:
+      - How should India balance development and environmental protection?
+  - id: technology
+    label: Technology and AI
+    binary:
+      - AI will create more jobs than it destroys
+      - Social media platforms should verify every user's identity
+    open:
+      - How will AI change the way students learn?
+  - id: business
+    label: Business and economics
+    binary:
+      - Remote work is better than working from the office
+      - Startups are a better career choice than large companies
+    open:
+      - What makes a company a great place to work?
+  - id: social
+    label: Social issues
+    binary:
+      - Social media does more harm than good to teenagers
+      - Reservations in education should be based on economic status
+    open:
+      - How can cities become safer for women?
+  - id: abstract
+    label: Abstract topics
+    binary:
+      - Failure is a better teacher than success
+      - Rules are meant to be broken
+    open:
+      - "Red is the colour of..."
+  - id: placement
+    label: Placement and interview topics
+    binary:
+      - A college degree is no longer necessary for a successful career
+      - Work-life balance matters more than salary
+    open:
+      - What qualities make a good leader?
+  - id: general
+    label: General debates
+    binary:
+      - Online friendships are as meaningful as real-life ones
+      - Cricket gets too much attention in India compared with other sports
+    open:
+      - Is it better to be a generalist or a specialist?

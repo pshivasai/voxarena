@@ -15,7 +15,7 @@ node_modules/
 dist/
 
 # Session data
-data/sessions/
+/data/
 
 # OS
 .DS_Store

@@ -1,0 +1,6 @@
+# Background drafting budget (see ADR-002). Keeps us under the LLM rate limit.
+fast_model: sarvam-105b-conversations
+min_interval_s: 4          # per agent, between refreshes
+max_full_drafts: 3         # full drafts per refresh; if everyone fits, drafts run alongside urge scoring
+recent_utterances: 12      # transcript lines shown to agents
+urge_max_tokens: 200
